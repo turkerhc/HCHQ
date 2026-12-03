@@ -104,7 +104,14 @@ const sayfaAl=async()=>{ let son;   /* 03.12 · ara sıra açılmama: sayfa dosy
   for(let i=0;i<4;i++){ try{ const r=await fetch(DOSYA+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('http '+r.status); return await r.json(); }
     catch(e){ son=e; if($('y')) $('y').textContent=i<3?'Bağlantı yavaş · tekrar deneniyor ('+(i+2)+'/4)…':'YÜKLENİYOR…'; await new Promise(z=>setTimeout(z,[1500,3000,6000][i]||0)); } } throw son; };
 setTimeout(()=>{ const y=$('y'); if(y&&!y.hidden&&/YÜKLEN/i.test(y.textContent)) y.textContent='YÜKLENİYOR… (bağlantı yavaş)'; },7000);
-Promise.all([sayfaAl(),kilitAl()]).then(async([p,kl])=>{ P=p; KL=kl;
+const SK='cx-sayfa|'+DOSYA, onb=()=>{ try{ const x=localStorage.getItem(SK); return x?JSON.parse(x):null; }catch(_){ return null; } };   /* 03.12 · HIZLI AÇILIŞ: son sayfa cihazda; anında açılır, yenisi arka planda iner (bir sonraki açılışta) */
+const tazeAl=()=>sayfaAl().then(p=>{ try{ localStorage.setItem(SK,JSON.stringify(p)); }catch(_){ try{ localStorage.removeItem(SK); }catch(__){} } return p; });
+{ const p0=onb(), a0=al(AN), u0=al(KK);
+  let rl=false; try{ rl=(performance.getEntriesByType('navigation')[0]||{}).type==='reload'; }catch(_){}   /* elle yenileme (↻) her zaman en yeni sayfayı indirir */
+  if(p0&&a0&&u0&&!rl&&!/davet=/.test(location.hash)){ (async()=>{ try{ const h=await coz(p0,a0); tazeAl().catch(()=>{}); yaz(h); }catch(e){ try{ localStorage.removeItem(SK); }catch(_){} location.reload(); } })(); }
+  else ilkAc(); }
+function ilkAc(){
+Promise.all([tazeAl(),kilitAl()]).then(async([p,kl])=>{ P=p; KL=kl;
   const a=al(AN), u=al(KK);
   if(a&&u&&!/davet=/.test(location.hash)){ try{ yaz(await coz(P,a)); return; }catch(e){ sil(); } }
   $('y').hidden=true; const f=$('f'); f.hidden=false; setTimeout(()=>$('ad').focus(),200);
@@ -137,5 +144,6 @@ Promise.all([sayfaAl(),kilitAl()]).then(async([p,kl])=>{ P=p; KL=kl;
         if(Date.now()-bas>15*60e3){ clearInterval(z); o.textContent='Hesabın henüz açılmadı (sistem kapalı olabilir). Davetin kayıtlı; biraz sonra kullanıcı adın ve şifrenle giriş yap.'; } },10000); }
     catch(e){ b.disabled=false; b.textContent='HESABIMI OLUŞTUR'; sallaF(dv,h,e.message||'Bir sorun oldu.'); } };
 }).catch(()=>{ const y=$('y'); y.innerHTML='Yüklenemedi (bağlantı) · <button type="button" onclick="location.reload()" style="margin-left:6px;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;font:inherit;cursor:pointer">↻ Tekrar dene</button>'; });
+}
 })();
 </script></body></html>
