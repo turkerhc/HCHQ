@@ -91,7 +91,13 @@ async function coz(P,a){ const [tuz,kb]=a.split('|'); if(tuz!==P.s) throw new Er
 const kimlik=async ad=>hx(await crypto.subtle.digest('SHA-256',te.encode('hccortex|'+kN(ad)))).slice(0,24);
 async function kilitAl(){ try{ const j=await (await fetch(SUN+'/cx/kilit',{cache:'no-store'})).json(); if(j&&j.k&&j.k.k) return j.k.k; }catch(_){}
   try{ const j=await (await fetch('cx_kilit.json?t='+Date.now(),{cache:'no-store'})).json(); if(j&&j.k) return j.k; }catch(_){} return null; }
-function yaz(html){ document.open(); document.write(html); document.close(); }
+function yaz(html){ /* 05.12 · 🔒 kendi kütüphanelerimiz şifreli gövdenin içinde (GitHub'da açık dosya yok): blob adresine çevrilir */
+  try{ const m=html.match(/<script type="application\/json" id="__lib">([\s\S]*?)<\/script>/);
+    if(m){ const L=JSON.parse(m[1]), U={}; for(const k in L) U[k]=URL.createObjectURL(new Blob([L[k]],{type:'text/javascript'}));
+      html=html.replace(m[0],'').replace(/(<script\b[^>]*\bsrc=")lib\/(hc_[a-z0-9_]+)\.js[^"]*"/g,(t,a,n)=>U[n]?a+U[n]+'"':t);
+      const hk='<script>window.__LIBURL='+JSON.stringify(U)+';(function(){const fx=n=>{try{if(n&&n.tagName==="SCRIPT"){const s=n.getAttribute("src")||"",m=s.match(/(?:^|\\/)lib\\/(hc_[a-z0-9_]+)\\.js/);if(m&&window.__LIBURL[m[1]])n.src=window.__LIBURL[m[1]];}}catch(_){}};const ap=Node.prototype.appendChild,ib=Node.prototype.insertBefore;Node.prototype.appendChild=function(n){fx(n);return ap.call(this,n);};Node.prototype.insertBefore=function(n,r){fx(n);return ib.call(this,n,r);};})();<\/script>';
+      html=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,t=>t+hk):hk+html; } }catch(_){}
+  document.open(); document.write(html); document.close(); }
 let P=null, KL=null;
 async function girisYap(ad,sifre,kal){ const u=await kimlik(ad), e=KL&&KL[u];
   let anah;
