@@ -1,5 +1,15 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8">
+<html lang="tr"><head><script>/* 09.12 · ?tani=1 → açılış adımlarının süresi ekranda (Safari yavaşlığı teşhisi) */
+(function(){ var on=/[?&]tani=1/.test(location.search); try{ if(on) localStorage.setItem('cx-tani','1'); if(/[?&]tani=0/.test(location.search)) localStorage.removeItem('cx-tani'); on=on||localStorage.getItem('cx-tani')==='1'; }catch(_){} if(!on) return;
+ var t0=performance.now(), L=[]; function y(m){ L.push(((performance.now()-t0)/1000).toFixed(2)+' sn · '+m); try{ localStorage.setItem('cx-tani-son',location.pathname+'\n'+L.join('\n')); }catch(_){} var b=document.getElementById('__tani'); if(!b&&document.body){ b=document.createElement('pre'); b.id='__tani'; b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;max-width:94vw;max-height:45vh;overflow:auto;margin:0;padding:8px 10px;background:#000c;color:#7CFFB2;font:11px ui-monospace,Menlo,monospace;border:1px solid #2a5;border-radius:8px;white-space:pre-wrap'; document.body.appendChild(b); } if(b) b.textContent=L.join('\n'); }
+ window.__tani=y; y('başladı · '+navigator.userAgent.replace(/^.*(Version\/\S+|Chrome\/\S+).*$/,'$1'));
+ try{ var p=localStorage.getItem('cx-tani-onceki'); if(p) y('ÖNCEKİ AÇILIŞ:\n'+p+'\n— şimdi —'); }catch(_){}
+ var F=window.fetch; window.fetch=function(u,o){ var n=String(u&&u.url||u).split('/').pop().slice(0,60), a=performance.now(); y('↓ '+n); return F.apply(this,arguments).then(function(r){ y('✓ '+n+' '+r.status+' '+((performance.now()-a)/1000).toFixed(2)+' sn'); return r; },function(e){ y('✗ '+n+' '+e+' '+((performance.now()-a)/1000).toFixed(2)+' sn'); throw e; }); };
+ var S=crypto&&crypto.subtle; if(S&&S.deriveBits){ var D=S.deriveBits.bind(S); S.deriveBits=function(){ var a=performance.now(); y('🔑 şifre çözülüyor (PBKDF2)'); return D.apply(null,arguments).then(function(r){ y('🔑 bitti '+((performance.now()-a)/1000).toFixed(2)+' sn'); return r; }); }; }
+ addEventListener('beforeunload',function(){ try{ localStorage.setItem('cx-tani-onceki',L.join('\n')); }catch(_){} });
+ if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(R){ y('service worker: '+(R.map(function(r){ var w=r.active||r.waiting||r.installing; return w?w.scriptURL.split('/').pop():'?'; }).join(', ')||'yok')); });
+ document.addEventListener('DOMContentLoaded',function(){ y('sayfa hazır'); });
+})();</script><meta charset="utf-8">
 <!-- © 2026 Türker HC · HC HQ — Tüm hakları saklıdır. İzinsiz kopyalanamaz, çoğaltılamaz, dağıtılamaz. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>HC LENS</title>
