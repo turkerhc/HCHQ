@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><script>/* 09.12 · ?tani=1 → açılış adımlarının süresi ekranda (Safari yavaşlığı teşhisi) */
-(function(){ var on=/[?&]tani=1/.test(location.search); try{ if(on) localStorage.setItem('cx-tani','1'); if(/[?&]tani=0/.test(location.search)) localStorage.removeItem('cx-tani'); on=on||localStorage.getItem('cx-tani')==='1'; }catch(_){} if(!on) return;
+(function(){ var on=/[?&]tani=1/.test(location.search); try{ localStorage.removeItem('cx-tani'); localStorage.removeItem('cx-tani-onceki'); }catch(_){} if(!on) return;
  var t0=performance.now(), L=[]; function y(m){ L.push(((performance.now()-t0)/1000).toFixed(2)+' sn · '+m); try{ localStorage.setItem('cx-tani-son',location.pathname+'\n'+L.join('\n')); }catch(_){} var b=document.getElementById('__tani'); if(!b&&document.body){ b=document.createElement('pre'); b.id='__tani'; b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:2147483647;max-width:94vw;max-height:45vh;overflow:auto;margin:0;padding:8px 10px;background:#000c;color:#7CFFB2;font:11px ui-monospace,Menlo,monospace;border:1px solid #2a5;border-radius:8px;white-space:pre-wrap'; document.body.appendChild(b); } if(b) b.textContent=L.join('\n'); }
  window.__tani=y; y('başladı · '+navigator.userAgent.replace(/^.*(Version\/\S+|Chrome\/\S+).*$/,'$1'));
  try{ var p=localStorage.getItem('cx-tani-onceki'); if(p) y('ÖNCEKİ AÇILIŞ:\n'+p+'\n— şimdi —'); }catch(_){}
@@ -78,7 +78,20 @@ button:disabled{opacity:.6}.h{min-height:18px;font-size:12.5px;color:#ff4d7a;lin
 <button id="db" type="submit">HESABIMI OLUŞTUR</button><div id="dh" class="h" role="alert"></div><div id="do" class="ok" hidden></div>
 <button type="button" class="lnk" id="dvG">← Girişe dön</button></form></div>
 <div class="c">© 2026 Türker HC · HC HQ</div>
-<script>
+<script>/* 09.12 · HMAC-SHA256 anahtar akışı saf JS (Mac Safari 26'da binlerce crypto.subtle.sign çağrısı dakikalar sürüyordu) */
+function hcAkis(key,n,len){ const K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]), W=new Uint32Array(64);
+ const H0=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+ function blk(h,b,o){ for(let i=0;i<16;i++) W[i]=(b[o+4*i]<<24|b[o+4*i+1]<<16|b[o+4*i+2]<<8|b[o+4*i+3])>>>0; for(let i=16;i<64;i++){ const x=W[i-15],y=W[i-2]; W[i]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+W[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+W[i-16])>>>0; }
+  let a=h[0],bb=h[1],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],hh=h[7]; for(let i=0;i<64;i++){ const t1=(hh+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+((e&f)^(~e&g))+K[i]+W[i])>>>0, t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&bb)^(a&c)^(bb&c)))>>>0; hh=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=bb; bb=a; a=(t1+t2)>>>0; }
+  h[0]=(h[0]+a)>>>0; h[1]=(h[1]+bb)>>>0; h[2]=(h[2]+c)>>>0; h[3]=(h[3]+d)>>>0; h[4]=(h[4]+e)>>>0; h[5]=(h[5]+f)>>>0; h[6]=(h[6]+g)>>>0; h[7]=(h[7]+hh)>>>0; }
+ function son(h,veri,onceki){ const L=veri.length, top=onceki+L, P=new Uint8Array(((L+9+63)>>6)<<6); P.set(veri); P[L]=0x80; const bit=top*8; for(let i=0;i<4;i++) P[P.length-1-i]=(bit/Math.pow(2,8*i))&255; for(let o=0;o<P.length;o+=64) blk(h,P,o); const r=new Uint8Array(32); for(let i=0;i<8;i++){ r[4*i]=h[i]>>>24; r[4*i+1]=h[i]>>>16&255; r[4*i+2]=h[i]>>>8&255; r[4*i+3]=h[i]&255; } return r; }
+ let k=key instanceof Uint8Array?key:new Uint8Array(key); if(k.length>64){ k=son(H0.slice(),k,0); } const ip=new Uint8Array(64), op=new Uint8Array(64); for(let i=0;i<64;i++){ const v=i<k.length?k[i]:0; ip[i]=v^0x36; op[i]=v^0x5c; }
+ const hi=H0.slice(); blk(hi,ip,0); const ho=H0.slice(); blk(ho,op,0);
+ const nb=Math.ceil(len/32), out=new Uint8Array(nb*32), m=new Uint8Array(n.length+4); m.set(n);
+ for(let i=0;i<nb;i++){ m[n.length]=i>>>24; m[n.length+1]=i>>>16&255; m[n.length+2]=i>>>8&255; m[n.length+3]=i&255; const ic=son(hi.slice(),m,64); out.set(son(ho.slice(),ic,64),i*32); }
+ return out; }
+
+
 /* 09.12 · eski/bozuk service worker temizliği: sw.js?v=6 olmayan HER kaydı her açılışta sök (Safari önbelleğinden eski cortex-v5 dönebiliyordu), söktüysen önbelleği sil + bir kez yenile */
 (function(){ try{ if(!('serviceWorker' in navigator)) return; navigator.serviceWorker.getRegistrations().then(R=>{ const E=R.filter(r=>{ const w=r.active||r.waiting||r.installing; return !w||!/sw\.js\?v=6/.test(w.scriptURL); }); if(!E.length) return;
   return Promise.all(E.map(r=>r.unregister())).then(()=>window.caches?caches.keys().then(K=>Promise.all(K.map(k=>caches.delete(k)))):0).then(()=>{ if(!sessionStorage.getItem('cx-sw-yen')){ sessionStorage.setItem('cx-sw-yen','1'); location.reload(); } }); }).catch(()=>{}); }catch(_){} })();
@@ -94,7 +107,7 @@ const sil=()=>{ try{ [AN,KK].forEach(k=>{ sessionStorage.removeItem(k); localSto
 const $=i=>document.getElementById(i);
 async function pb(sifre,tuz,it,bit){ const km=await crypto.subtle.importKey('raw',te.encode(sifre),'PBKDF2',false,['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:tuz,iterations:it},km,bit)); }
 async function hm(key,msg){ const k=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-256'},false,['sign']); return new Uint8Array(await crypto.subtle.sign('HMAC',k,msg)); }
-async function akis(ka,n,len){ const J=[]; for(let i=0;i<Math.ceil(len/32);i++){ const m=new Uint8Array(n.length+4); m.set(n); new DataView(m.buffer).setUint32(n.length,i); J.push(hm(ka,m)); } return (await Promise.all(J)); }
+async function akis(ka,n,len){ const a=hcAkis(ka,n,len), J=[]; for(let i=0;i<a.length;i+=32) J.push(a.subarray(i,i+32)); return J; }
 async function cozHam(P,a){ const n=b64(P.n), c=b64(P.c); const t=await hm(a.slice(32,64),(()=>{ const m=new Uint8Array(n.length+c.length); m.set(n); m.set(c,n.length); return m; })());
   if(eb(t)!==P.t) throw new Error('etiket'); const A=await akis(a.slice(0,32),n,c.length); const o=new Uint8Array(c.length); for(let i=0;i<c.length;i++) o[i]=c[i]^A[i>>5][i&31]; return o; }
 async function sar(veri,a){ const n=crypto.getRandomValues(new Uint8Array(16)), A=await akis(a.slice(0,32),n,veri.length), c=new Uint8Array(veri.length);
