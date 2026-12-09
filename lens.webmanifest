@@ -1,0 +1,16 @@
+{
+  "name": "HC LENS",
+  "short_name": "LENS",
+  "description": "HQ'nun grafiği büyük ekranda — 4 zaman aralığı aynı anda.",
+  "lang": "tr",
+  "start_url": "./lens.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "icons": [
+    {"src": "lens-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "lens-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "lens-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
