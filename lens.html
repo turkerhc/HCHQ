@@ -89,11 +89,14 @@ async function girisYap(ad,sifre,kal){ const u=await kimlik(ad), e=KL&&KL[u];
   else if(!KL&&ESKI[kN(ad)]){ anah=P.s+'|'+eb(await pb(sifre,b64(P.s),P.i,512)); ad=ESKI[kN(ad)]; }
   else throw new Error('yok');
   const html=await coz(P,anah); koy(AN,anah,kal); koy(KK,ad,kal); yaz(html); }
+window.__cxTemizle=async function(){ try{ if(navigator.serviceWorker){ const R=await navigator.serviceWorker.getRegistrations(); await Promise.all(R.map(x=>x.unregister())); } }catch(_){} try{ if(window.caches){ const K=await caches.keys(); await Promise.all(K.map(k=>caches.delete(k))); } }catch(_){}
+  try{ Object.keys(localStorage).forEach(k=>{ if(/^cx-sayfa|^cx-hct-mc|^cx-sw-|^cx-lens-mc|^hc-kasa-ts/.test(k)) localStorage.removeItem(k); }); }catch(_){} try{ sessionStorage.clear(); }catch(_){} location.replace(location.pathname+'?r='+Date.now()); };
+const TBTN='<button type="button" onclick="__cxTemizle()" style="margin:10px 4px 0;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;font:inherit;cursor:pointer">Temizle ve yeniden dene</button>';
 const sallaF=(f,h,m)=>{ h.textContent=m; f.classList.remove('salla'); void f.offsetWidth; f.classList.add('salla'); };
 const sayfaAl=async()=>{ let son;   /* 03.12 · ara sıra açılmama: sayfa dosyası (≈0,5 MB) yavaş/yarım gelince tek deneme 'Yüklenemedi' diyordu → 4 deneme, artan bekleme */
   for(let i=0;i<4;i++){ try{ const r=await fetch(DOSYA+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('http '+r.status); return await r.json(); }
-    catch(e){ son=e; if($('y')) $('y').textContent=i<3?'Bağlantı yavaş · tekrar deneniyor ('+(i+2)+'/4)…':'YÜKLENİYOR…'; await new Promise(z=>setTimeout(z,[1500,3000,6000][i]||0)); } } throw son; };
-setTimeout(()=>{ const y=$('y'); if(y&&!y.hidden&&/YÜKLEN/i.test(y.textContent)) y.textContent='YÜKLENİYOR… (bağlantı yavaş)'; },7000);
+    catch(e){ son=e; if($('y')) $('y').innerHTML=(i<3?'Bağlantı yavaş · tekrar deneniyor ('+(i+2)+'/4)…':'YÜKLENİYOR…')+'<br><small style="opacity:.7">'+String(e&&e.message||e).replace(/</g,'&lt;').slice(0,140)+'</small><br>'+TBTN; await new Promise(z=>setTimeout(z,[1500,3000,6000][i]||0)); } } throw son; };
+setTimeout(()=>{ const y=$('y'); if(y&&!y.hidden&&/YÜKLEN/i.test(y.textContent)) y.innerHTML='YÜKLENİYOR… (bağlantı yavaş)<br>'+TBTN; },7000);
 const SK='cx-sayfa|'+DOSYA, onb=()=>{ try{ const x=localStorage.getItem(SK); return x?JSON.parse(x):null; }catch(_){ return null; } };   /* 03.12 · HIZLI AÇILIŞ: son sayfa cihazda; anında açılır, yenisi arka planda iner (bir sonraki açılışta) */
 const tazeAl=()=>sayfaAl().then(p=>{ try{ localStorage.setItem(SK,JSON.stringify(p)); }catch(_){ try{ localStorage.removeItem(SK); }catch(__){} } return p; });
 { const p0=onb(), a0=al(AN), u0=al(KK);
@@ -133,7 +136,7 @@ Promise.all([tazeAl(),kilitAl()]).then(async([p,kl])=>{ P=p; KL=kl;
             await girisYap(ad,s1,true); } }catch(_){}
         if(Date.now()-bas>15*60e3){ clearInterval(z); o.textContent='Hesabın henüz açılmadı (sistem kapalı olabilir). Davetin kayıtlı; biraz sonra kullanıcı adın ve şifrenle giriş yap.'; } },10000); }
     catch(e){ b.disabled=false; b.textContent='HESABIMI OLUŞTUR'; sallaF(dv,h,e.message||'Bir sorun oldu.'); } };
-}).catch(()=>{ const y=$('y'); y.innerHTML='Yüklenemedi (bağlantı) · <button type="button" onclick="location.reload()" style="margin-left:6px;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;font:inherit;cursor:pointer">↻ Tekrar dene</button>'; });
+}).catch((e)=>{ const y=$('y'); y.innerHTML='<small style="opacity:.7">'+String(e&&e.message||e).replace(/</g,'&lt;').slice(0,160)+'</small><br>'+TBTN+'<br>Yüklenemedi (bağlantı) · <button type="button" onclick="location.reload()" style="margin-left:6px;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;font:inherit;cursor:pointer">↻ Tekrar dene</button>'; });
 }
 })();
 </script></body></html>
