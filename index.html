@@ -9,6 +9,9 @@
  addEventListener('beforeunload',function(){ try{ localStorage.setItem('cx-tani-onceki',L.join('\n')); }catch(_){} });
  if(navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function(R){ y('service worker: '+(R.map(function(r){ var w=r.active||r.waiting||r.installing; return w?w.scriptURL.split('/').pop():'?'; }).join(', ')||'yok')); });
  document.addEventListener('DOMContentLoaded',function(){ y('sayfa hazır'); });
+ addEventListener('error',function(e){ y('❌ HATA: '+(e.message||(e.target&&(e.target.src||e.target.href))||e)+(e.filename?' @'+e.filename.split('/').pop()+':'+e.lineno:'')); },true);
+ addEventListener('unhandledrejection',function(e){ y('❌ SÖZ: '+(e.reason&&(e.reason.stack||e.reason.message)||e.reason)); });
+ [4,8,15].forEach(function(k){ setTimeout(function(){ y(k+' sn kontrol · grafik kütüphanesi '+(window.LightweightCharts?'var':'YOK')+' · pencere '+document.querySelectorAll('.pn').length+' · '+document.title); },k*1000); });
 })();</script><meta charset="utf-8">
 <!-- © 2026 Türker HC · HC HQ — Tüm hakları saklıdır. İzinsiz kopyalanamaz, çoğaltılamaz, dağıtılamaz. -->
 <meta name="author" content="Türker HC">
