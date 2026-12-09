@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<!-- © 2026 Türker HC · HC HQ — Tüm hakları saklıdır. İzinsiz kopyalanamaz, çoğaltılamaz, dağıtılamaz. -->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>HC LENS</title>
+<link rel="icon" href="lens-192.png?v=1">
+<link rel="apple-touch-icon" href="lens-180.png?v=1">
+<link rel="manifest" href="lens.webmanifest">
+<meta name="theme-color" content="#05070d">
+<style>
+html,body{margin:0;height:100%;background:#000;color:#eef2f8;font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+#k{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+form{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+form[hidden],#y[hidden]{display:none}
+.kt{font:700 18px system-ui,sans-serif;letter-spacing:.16em}.kt b{color:#d7dee9}
+.ks{font-size:13px;color:#a9b2c2;margin-bottom:6px;line-height:1.45}
+input[type=text],input[type=password]{width:100%;box-sizing:border-box;font:500 16px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:center;padding:13px 14px;border-radius:14px;border:1px solid rgba(200,212,230,.3);background:#0b0f19;color:#eef2f8;outline:none}
+input:focus{border-color:#d7dee9;box-shadow:0 0 0 3px rgba(215,222,233,.18)}
+label{font-size:12.5px;color:#a9b2c2;display:flex;gap:8px;align-items:center}
+button{width:100%;padding:13px;border-radius:14px;border:0;background:#d7dee9;color:#0d1016;font:700 13px ui-monospace,Menlo,monospace;letter-spacing:.24em}
+button.lnk{background:none;color:#8fdcff;font:600 13px system-ui,sans-serif;letter-spacing:0;padding:6px}
+button:disabled{opacity:.6}.h{min-height:18px;font-size:12.5px;color:#ff4d7a;line-height:1.4}
+.ok{font-size:13px;color:#bff5de;border:1px solid rgba(44,242,166,.35);background:rgba(44,242,166,.07);border-radius:12px;padding:10px 12px;line-height:1.5}
+#y{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#6a7386}
+.c{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:10.5px;color:#3c4660}
+.salla{animation:s .4s}@keyframes s{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+</style><style id="hq-platin">/* 24.11 · HQ platin palet */
+:root,:root[data-theme="dark"]{--glow:0 0 22px rgba(215,222,233,.12)}
+#pzSer button.on{color:#0d1016!important}
+:root[data-theme="light"] #pzSer button.on{background:linear-gradient(90deg,#2b313c,#4b5260)!important;color:#fff!important;box-shadow:0 6px 16px -8px rgba(20,23,28,.5)!important}
+:root[data-theme="light"] .hc-wm{background:linear-gradient(90deg,#1f242c,#5c6577)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#1f242c!important}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) #pzSer button.on{background:linear-gradient(90deg,#2b313c,#4b5260)!important;color:#fff!important}:root:not([data-theme="dark"]) .hc-wm{background:linear-gradient(90deg,#1f242c,#5c6577)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}}
+</style></head><body>
+<div id="k"><div id="y">YÜKLENİYOR…</div>
+<form id="f" hidden autocomplete="on"><div class="kt">HC<b>·</b>HQ</div><div class="ks">Kullanıcı adın ve şifrenle giriş yap</div>
+<input id="ad" type="text" name="username" placeholder="Kullanıcı adı" autocomplete="username" autocapitalize="words" spellcheck="false" required>
+<input id="sf" type="password" placeholder="Şifre" autocomplete="current-password" required>
+<label><input id="ha" type="checkbox" checked> Bu cihazda hatırla</label><button id="b" type="submit">AÇ</button><div id="h" class="h" role="alert"></div>
+<button type="button" class="lnk" id="dvA">✉️ Davet kodum var</button></form>
+<form id="d" hidden autocomplete="off"><div class="kt">HC<b>·</b>HQ</div><div class="ks">Davetle katıl · kullanıcı adını ve şifreni sen belirle.<br>Şifren yalnız bu cihazda işlenir, hiçbir yere gönderilmez.</div>
+<input id="dk" type="text" placeholder="Davet kodu" autocapitalize="characters" spellcheck="false" maxlength="24">
+<input id="dad" type="text" placeholder="Kullanıcı adın" autocomplete="username" spellcheck="false" maxlength="24">
+<input id="ds1" type="password" placeholder="Şifre (en az 8)" autocomplete="new-password">
+<input id="ds2" type="password" placeholder="Şifre tekrar" autocomplete="new-password">
+<button id="db" type="submit">HESABIMI OLUŞTUR</button><div id="dh" class="h" role="alert"></div><div id="do" class="ok" hidden></div>
+<button type="button" class="lnk" id="dvG">← Girişe dön</button></form></div>
+<div class="c">© 2026 Türker HC · HC HQ</div>
+<script>
+(()=>{"use strict";
+const DOSYA='lens.sayfa.json', SUN='https://hc-orbit.turkerhc.workers.dev', AN='cx-anahtar', KK='cx-kullanici', ESKI={turker:'Türker',serkan:'Serkan'};
+const te=new TextEncoder(), b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), eb=s=>{ let r=''; const u=new Uint8Array(s); for(let i=0;i<u.length;i+=8192) r+=String.fromCharCode(...u.subarray(i,i+8192)); return btoa(r); };
+const hx=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const kN=s=>String(s||'').trim().toLocaleLowerCase('tr').replace(/ü/g,'u').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ç/g,'c');
+const al=k=>{ try{ return sessionStorage.getItem(k)||localStorage.getItem(k); }catch(e){ return null; } };
+const koy=(k,v,kal)=>{ try{ sessionStorage.setItem(k,v); if(kal) localStorage.setItem(k,v); }catch(e){} };
+const sil=()=>{ try{ [AN,KK].forEach(k=>{ sessionStorage.removeItem(k); localStorage.removeItem(k); }); }catch(e){} };
+const $=i=>document.getElementById(i);
+async function pb(sifre,tuz,it,bit){ const km=await crypto.subtle.importKey('raw',te.encode(sifre),'PBKDF2',false,['deriveBits']); return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:tuz,iterations:it},km,bit)); }
+async function hm(key,msg){ const k=await crypto.subtle.importKey('raw',key,{name:'HMAC',hash:'SHA-256'},false,['sign']); return new Uint8Array(await crypto.subtle.sign('HMAC',k,msg)); }
+async function akis(ka,n,len){ const J=[]; for(let i=0;i<Math.ceil(len/32);i++){ const m=new Uint8Array(n.length+4); m.set(n); new DataView(m.buffer).setUint32(n.length,i); J.push(hm(ka,m)); } return (await Promise.all(J)); }
+async function cozHam(P,a){ const n=b64(P.n), c=b64(P.c); const t=await hm(a.slice(32,64),(()=>{ const m=new Uint8Array(n.length+c.length); m.set(n); m.set(c,n.length); return m; })());
+  if(eb(t)!==P.t) throw new Error('etiket'); const A=await akis(a.slice(0,32),n,c.length); const o=new Uint8Array(c.length); for(let i=0;i<c.length;i++) o[i]=c[i]^A[i>>5][i&31]; return o; }
+async function sar(veri,a){ const n=crypto.getRandomValues(new Uint8Array(16)), A=await akis(a.slice(0,32),n,veri.length), c=new Uint8Array(veri.length);
+  for(let i=0;i<veri.length;i++) c[i]=veri[i]^A[i>>5][i&31]; const nc=new Uint8Array(16+c.length); nc.set(n); nc.set(c,16); return {n:eb(n),c:eb(c),t:eb(await hm(a.slice(32,64),nc))}; }
+async function coz(P,a){ const [tuz,kb]=a.split('|'); if(tuz!==P.s) throw new Error('tuz');
+  const k=b64(kb), n=b64(P.n), c=b64(P.c), s=b64(P.s), msg=new Uint8Array(s.length+n.length+c.length); msg.set(s); msg.set(n,s.length); msg.set(c,s.length+n.length);
+  if(eb(await hm(k.slice(32),msg))!==P.t) throw new Error('etiket');
+  const A=await akis(k.slice(0,32),n,c.length); let o=new Uint8Array(c.length); for(let i=0;i<c.length;i++) o[i]=c[i]^A[i>>5][i&31];
+  if(P.z) o=new Uint8Array(await new Response(new Blob([o]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  return new TextDecoder().decode(o); }
+const kimlik=async ad=>hx(await crypto.subtle.digest('SHA-256',te.encode('hccortex|'+kN(ad)))).slice(0,24);
+async function kilitAl(){ try{ const j=await (await fetch(SUN+'/cx/kilit',{cache:'no-store'})).json(); if(j&&j.k&&j.k.k) return j.k.k; }catch(_){}
+  try{ const j=await (await fetch('cx_kilit.json?t='+Date.now(),{cache:'no-store'})).json(); if(j&&j.k) return j.k; }catch(_){} return null; }
+function yaz(html){ /* 05.12 · 🔒 kendi kütüphanelerimiz şifreli gövdenin içinde (GitHub'da açık dosya yok): blob adresine çevrilir */
+  try{ const m=html.match(/<script type="application\/json" id="__lib">([\s\S]*?)<\/script>/);
+    if(m){ const L=JSON.parse(m[1]), U={}; for(const k in L) U[k]=URL.createObjectURL(new Blob([L[k]],{type:'text/javascript'}));
+      html=html.replace(m[0],'').replace(/(<script\b[^>]*\bsrc=")lib\/(hc_[a-z0-9_]+)\.js[^"]*"/g,(t,a,n)=>U[n]?a+U[n]+'"':t);
+      const hk='<script>window.__LIBURL='+JSON.stringify(U)+';(function(){const fx=n=>{try{if(n&&n.tagName==="SCRIPT"){const s=n.getAttribute("src")||"",m=s.match(/(?:^|\\/)lib\\/(hc_[a-z0-9_]+)\\.js/);if(m&&window.__LIBURL[m[1]])n.src=window.__LIBURL[m[1]];}}catch(_){}};const ap=Node.prototype.appendChild,ib=Node.prototype.insertBefore;Node.prototype.appendChild=function(n){fx(n);return ap.call(this,n);};Node.prototype.insertBefore=function(n,r){fx(n);return ib.call(this,n,r);};})();<\/script>';
+      html=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,t=>t+hk):hk+html; } }catch(_){}
+  document.open(); document.write(html); document.close(); }
+let P=null, KL=null;
+async function girisYap(ad,sifre,kal){ const u=await kimlik(ad), e=KL&&KL[u];
+  let anah;
+  if(e){ const a=await pb(sifre,b64(e.s),e.i,512), t=new TextDecoder().decode(await cozHam(e.w,a)); if(t[0]==='{'){ const o=JSON.parse(t); anah=o.k; ad=o.ad||ad; } else { anah=t; ad=e.ad||ad; } }
+  else if(!KL&&ESKI[kN(ad)]){ anah=P.s+'|'+eb(await pb(sifre,b64(P.s),P.i,512)); ad=ESKI[kN(ad)]; }
+  else throw new Error('yok');
+  const html=await coz(P,anah); koy(AN,anah,kal); koy(KK,ad,kal); yaz(html); }
+const sallaF=(f,h,m)=>{ h.textContent=m; f.classList.remove('salla'); void f.offsetWidth; f.classList.add('salla'); };
+const sayfaAl=async()=>{ let son;   /* 03.12 · ara sıra açılmama: sayfa dosyası (≈0,5 MB) yavaş/yarım gelince tek deneme 'Yüklenemedi' diyordu → 4 deneme, artan bekleme */
+  for(let i=0;i<4;i++){ try{ const r=await fetch(DOSYA+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('http '+r.status); return await r.json(); }
+    catch(e){ son=e; if($('y')) $('y').textContent=i<3?'Bağlantı yavaş · tekrar deneniyor ('+(i+2)+'/4)…':'YÜKLENİYOR…'; await new Promise(z=>setTimeout(z,[1500,3000,6000][i]||0)); } } throw son; };
+setTimeout(()=>{ const y=$('y'); if(y&&!y.hidden&&/YÜKLEN/i.test(y.textContent)) y.textContent='YÜKLENİYOR… (bağlantı yavaş)'; },7000);
+const SK='cx-sayfa|'+DOSYA, onb=()=>{ try{ const x=localStorage.getItem(SK); return x?JSON.parse(x):null; }catch(_){ return null; } };   /* 03.12 · HIZLI AÇILIŞ: son sayfa cihazda; anında açılır, yenisi arka planda iner (bir sonraki açılışta) */
+const tazeAl=()=>sayfaAl().then(p=>{ try{ localStorage.setItem(SK,JSON.stringify(p)); }catch(_){ try{ localStorage.removeItem(SK); }catch(__){} } return p; });
+{ const p0=onb(), a0=al(AN), u0=al(KK);
+  let rl=false; try{ rl=(performance.getEntriesByType('navigation')[0]||{}).type==='reload'; }catch(_){}   /* elle yenileme (↻) her zaman en yeni sayfayı indirir */
+  if(p0&&a0&&u0&&!rl&&!/davet=/.test(location.hash)){ (async()=>{ try{ const h=await coz(p0,a0); tazeAl().catch(()=>{}); yaz(h); }catch(e){ try{ localStorage.removeItem(SK); }catch(_){} location.reload(); } })(); }
+  else ilkAc(); }
+function ilkAc(){
+Promise.all([tazeAl(),kilitAl()]).then(async([p,kl])=>{ P=p; KL=kl;
+  const a=al(AN), u=al(KK);
+  if(a&&u&&!/davet=/.test(location.hash)){ try{ yaz(await coz(P,a)); return; }catch(e){ sil(); } }
+  $('y').hidden=true; const f=$('f'); f.hidden=false; setTimeout(()=>$('ad').focus(),200);
+  f.onsubmit=async ev=>{ ev.preventDefault(); const b=$('b'), h=$('h'); h.textContent=''; b.disabled=true; b.textContent='…';
+    try{ await girisYap($('ad').value,$('sf').value,$('ha').checked); }
+    catch(e){ sallaF(f,h,e.message==='yok'?'Kullanıcı bulunamadı':'Şifre yanlış'); b.disabled=false; b.textContent='AÇ'; } };
+  const dv=$('d'), AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const davetAc=kod=>{ f.hidden=true; dv.hidden=false; if(kod){ const k=kod.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16); $('dk').value=(k.match(/.{1,4}/g)||[]).join('-'); } setTimeout(()=>($('dk').value?$('dad'):$('dk')).focus(),150); };
+  $('dvA').onclick=()=>davetAc(''); $('dvG').onclick=()=>{ dv.hidden=true; f.hidden=false; try{ history.replaceState(null,'',location.pathname); }catch(_){} };
+  $('dk').addEventListener('input',e=>{ const k=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16); e.target.value=(k.match(/.{1,4}/g)||[]).join('-'); });
+  { const m=location.hash.match(/davet=([A-Za-z0-9-]+)/); if(m) davetAc(m[1]); }
+  dv.onsubmit=async ev=>{ ev.preventDefault(); const h=$('dh'), b=$('db'); h.textContent='';
+    const kod=$('dk').value.toUpperCase().replace(/[^A-Z0-9]/g,''), ad=$('dad').value.trim().replace(/\s+/g,' '), s1=$('ds1').value, s2=$('ds2').value;
+    if(!/^[A-HJ-NP-Z2-9]{16}$/.test(kod)) return sallaF(dv,h,'Davet kodu 16 karakter olmalı.');
+    if(!/^[\p{L}\p{N}][\p{L}\p{N} ._-]{1,22}[\p{L}\p{N}]$/u.test(ad)||kN(ad).length<3) return sallaF(dv,h,'Kullanıcı adı 3–24 karakter olmalı.');
+    if(s1.length<8) return sallaF(dv,h,'Şifre en az 8 karakter olmalı.');
+    if(s1!==s2) return sallaF(dv,h,'Şifreler aynı değil.');
+    b.disabled=true; b.textContent='…';
+    try{ const u=await kimlik(ad), tz=crypto.getRandomValues(new Uint8Array(16));
+      const [a,Kd]=await Promise.all([pb(s1,tz,600000,512),pb(kod,te.encode('hccortex-davet|'+kod.slice(0,4)),300000,768)]);
+      const c=await sar(a,Kd.slice(0,64));
+      const r=await fetch(SUN+'/cx/katil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:kod.slice(0,4),p:hx(Kd.slice(64)),u,ad,s:eb(tz),c})});
+      const j=await r.json().catch(()=>({})); if(!r.ok||!j.q) throw new Error(r.status===429?'Çok fazla deneme — biraz sonra tekrar dene.':'Gönderilemedi, tekrar dene.');
+      const o=$('do'); o.hidden=false; o.textContent='✓ Gönderildi — hesabın hazırlanıyor (genelde 1–2 dakika). Bu sayfayı kapatma.'; b.hidden=true;
+      try{ history.replaceState(null,'',location.pathname); }catch(_){}
+      const bas=Date.now(); const z=setInterval(async()=>{ try{ const q=await (await fetch(SUN+'/cx/katil?q='+j.q,{cache:'no-store'})).json();
+          if(q.r){ clearInterval(z); if(!q.r.ok){ o.hidden=true; b.hidden=false; b.disabled=false; b.textContent='HESABIMI OLUŞTUR'; return sallaF(dv,h,q.r.m||'Olmadı.'); }
+            o.textContent='✓ '+q.r.m+' Giriş yapılıyor…'; for(let i=0;i<12;i++){ KL=await kilitAl(); if(KL&&KL[u]) break; await new Promise(z_=>setTimeout(z_,5000)); }
+            await girisYap(ad,s1,true); } }catch(_){}
+        if(Date.now()-bas>15*60e3){ clearInterval(z); o.textContent='Hesabın henüz açılmadı (sistem kapalı olabilir). Davetin kayıtlı; biraz sonra kullanıcı adın ve şifrenle giriş yap.'; } },10000); }
+    catch(e){ b.disabled=false; b.textContent='HESABIMI OLUŞTUR'; sallaF(dv,h,e.message||'Bir sorun oldu.'); } };
+}).catch(()=>{ const y=$('y'); y.innerHTML='Yüklenemedi (bağlantı) · <button type="button" onclick="location.reload()" style="margin-left:6px;padding:6px 14px;border-radius:8px;border:1px solid currentColor;background:none;color:inherit;font:inherit;cursor:pointer">↻ Tekrar dene</button>'; });
+}
+})();
+</script></body></html>
