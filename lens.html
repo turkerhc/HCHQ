@@ -46,6 +46,11 @@ button:disabled{opacity:.6}.h{min-height:18px;font-size:12.5px;color:#ff4d7a;lin
 <button type="button" class="lnk" id="dvG">← Girişe dön</button></form></div>
 <div class="c">© 2026 Türker HC · HC HQ</div>
 <script>
+/* 09.12 · eski/bozuk service worker temizliği (cortex-v5 .json isteğine HTML dönüyordu → 'bağlantı yavaş'): bir kez sil, sayfayı yenile */
+(function(){ try{ if(!('serviceWorker' in navigator)) return; if(localStorage.getItem('cx-sw-temiz-6')) return;
+  Promise.all([navigator.serviceWorker.getRegistrations().then(R=>Promise.all(R.map(r=>r.unregister()))), (window.caches?caches.keys().then(K=>Promise.all(K.map(k=>caches.delete(k)))):Promise.resolve())])
+   .finally(()=>{ try{ localStorage.setItem('cx-sw-temiz-6','1'); }catch(_){} location.reload(); }); }catch(_){} })();
+
 (()=>{"use strict";
 const DOSYA='lens.sayfa.json', SUN='https://hc-orbit.turkerhc.workers.dev', AN='cx-anahtar', KK='cx-kullanici', ESKI={turker:'Türker',serkan:'Serkan'};
 const te=new TextEncoder(), b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)), eb=s=>{ let r=''; const u=new Uint8Array(s); for(let i=0;i<u.length;i+=8192) r+=String.fromCharCode(...u.subarray(i,i+8192)); return btoa(r); };
