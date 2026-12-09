@@ -1,13 +1,14 @@
 // HC HQ · çevrimdışı kabuk: her zaman önce ağ, ağ yoksa son kayıtlı sürüm · v4.21: telefon bildirimleri (web push — kapı · sinyal · terminal)
-const K='cortex-v5';
+const K='cortex-v6';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(K).then(c=>c.addAll(['./','manifest.webmanifest','ikon-192.png'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(x=>x!==K).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin) return;
-  const anahtar=u.pathname.endsWith('.json')?new Request(u.origin+u.pathname):e.request;   // veri.json · rapor.json: ?t= ile çoğalmasın
-  e.respondWith(fetch(e.request).then(r=>{ if(r.ok){const k=r.clone(); caches.open(K).then(c=>c.put(anahtar,k));} return r; })
-    .catch(()=>caches.match(anahtar).then(r=>r||caches.match('./'))));
+  // 09.12 · veri / şifreli sayfa (.json) ve LENS'e HİÇ KARIŞMA: ağ hatasında JSON yerine HTML dönüyordu → HQ ve LENS 'bağlantı yavaş'ta kalıyordu
+  if(u.pathname.endsWith('.json')||/lens/.test(u.pathname)) return;
+  e.respondWith(fetch(e.request).then(r=>{ if(r.ok){const k=r.clone(); caches.open(K).then(c=>c.put(e.request,k)).catch(()=>{});} return r; })
+    .catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==='navigate'?caches.match('./'):Response.error()))));
 });
 /* 24.11 · 💬 mesaj bildiriminde mesajın kendisi: şifreli önizleme (oz) bu cihazdaki anahtarla açılır; açılamazsa 'Yeni mesaj' */
 function msjAc(oz){ return new Promise(res=>{ try{ const q=indexedDB.open('hc-hq',1); q.onupgradeneeded=()=>q.result.createObjectStore('k');
