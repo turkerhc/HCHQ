@@ -147,7 +147,7 @@ const SK='cx-sayfa|'+DOSYA, onb=()=>{ try{ const x=localStorage.getItem(SK); ret
 const tazeAl=()=>sayfaAl().then(p=>{ try{ localStorage.setItem(SK,JSON.stringify(p)); }catch(_){ try{ localStorage.removeItem(SK); }catch(__){} } return p; });
 { const p0=onb(), a0=al(AN), u0=al(KK);
   let rl=false; try{ rl=(performance.getEntriesByType('navigation')[0]||{}).type==='reload'; }catch(_){} if(/[?&]r=\d/.test(location.search)) rl=true;   /* 09.12 · LENS/HQ ↻ (?r=zaman) da en yeni sayfayı indirsin */   /* elle yenileme (↻) her zaman en yeni sayfayı indirir */
-  if(p0&&a0&&u0&&!rl&&!/davet=/.test(location.hash)){ (async()=>{ try{ const h=await coz(p0,a0); tazeAl().catch(()=>{}); yaz(h); }catch(e){ try{ localStorage.removeItem(SK); }catch(_){} location.reload(); } })(); }
+  if(p0&&a0&&u0&&!rl&&!/davet=/.test(location.hash)){ (async()=>{ try{ const h=await coz(p0,a0); const t0_=Date.now(); tazeAl().then(p1=>{ if(p1&&p1.c&&p1.c!==p0.c&&Date.now()-t0_<25000) location.replace(location.pathname+'?r='+Date.now()+location.hash); }).catch(()=>{}); yaz(h);   /* 13.12 · yeni sürüm geldiyse açılıştan ≤25 sn içinde bir kez yeniden yükle (eski kopya kalmasın) */ }catch(e){ try{ localStorage.removeItem(SK); }catch(_){} location.reload(); } })(); }
   else ilkAc(); }
 function ilkAc(){
 Promise.all([tazeAl(),kilitAl()]).then(async([p,kl])=>{ P=p; KL=kl;
