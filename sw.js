@@ -1,6 +1,6 @@
 // HC HQ · çevrimdışı kabuk: her zaman önce ağ, ağ yoksa son kayıtlı sürüm · v4.21: telefon bildirimleri (web push — kapı · sinyal · terminal)
 const K='cortex-v6';
-self.addEventListener('install',e=>{e.waitUntil(caches.open(K).then(c=>c.addAll(['./','manifest.webmanifest','ikon-192.png'])).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(K).then(c=>Promise.all(['./','manifest.webmanifest','ikon-192.png','lens.html','lens-192.png'].map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(x=>x!==K).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
